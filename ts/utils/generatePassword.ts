@@ -1,11 +1,11 @@
 import { getRandomWords } from "./getRandomWords";
-import { getSeededRandomNumberGenerator } from "./getSeededRandomNumberGenerator";
+import { RandomSource } from "./createRandomSource";
 import { Settings } from "./types";
 
 const specialCharacters = "!@#$%^&*()_+";
 
-export const generatePassword = (wordsList: string[], seed: number, settings: Settings) => {
-  const getRandomNumber = getSeededRandomNumberGenerator(seed);
+export const generatePassword = (wordsList: string[], randomSource: RandomSource, settings: Settings) => {
+  const getRandomNumber = randomSource();
 
   const words = getRandomWords(wordsList, getRandomNumber, settings.count, settings.diacritics).join(
     settings.delimiter,

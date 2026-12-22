@@ -3,7 +3,7 @@ import wordsList from "./words.json";
 
 import { generatePassword } from "./utils/generatePassword";
 import { Settings } from "./utils/types";
-import { getRandomSeed } from "./utils/getRandomSeed";
+import { createRandomSource, RandomSource } from "./utils/createRandomSource";
 import { getNumberOfWordsValue } from "./utils/getNumberOfWordsValue";
 import { loadSettings } from "./utils/loadSettings";
 import { saveSettings } from "./utils/saveSettings";
@@ -11,11 +11,11 @@ import { toggleAdvancedOptionsOpen } from "./utils/toggleAdvancedOptionsOpen";
 
 const currentSettings: Settings = loadSettings();
 
-let currentSeed = getRandomSeed();
+let currentRandomSource = createRandomSource();
 
-const renderAndGeneratePassword = (settings: Settings, seed: number) => {
+const renderAndGeneratePassword = (settings: Settings, randomSource: RandomSource) => {
   const $password = document.querySelector("#password");
-  $password!.textContent = generatePassword(wordsList, seed, settings);
+  $password!.textContent = generatePassword(wordsList, randomSource, settings);
 };
 
 const updateSettingsInputs = () => {
@@ -45,16 +45,16 @@ const setupEventListeners = () => {
   const $advancedOptionsCheckbox = document.querySelector("#advanced-options-checkbox") as HTMLInputElement;
 
   $regenerateButton.addEventListener("click", () => {
-    currentSeed = getRandomSeed();
+    currentRandomSource = createRandomSource();
 
-    renderAndGeneratePassword(currentSettings, currentSeed);
+    renderAndGeneratePassword(currentSettings, currentRandomSource);
   });
 
   $numberOfWords.addEventListener("input", () => {
     currentSettings.count = getNumberOfWordsValue($numberOfWords.valueAsNumber);
 
     saveSettings(currentSettings);
-    renderAndGeneratePassword(currentSettings, currentSeed);
+    renderAndGeneratePassword(currentSettings, currentRandomSource);
   });
 
   $numberOfWords.addEventListener("blur", () => {
@@ -65,35 +65,35 @@ const setupEventListeners = () => {
     currentSettings.delimiter = $delimiter.value;
 
     saveSettings(currentSettings);
-    renderAndGeneratePassword(currentSettings, currentSeed);
+    renderAndGeneratePassword(currentSettings, currentRandomSource);
   });
 
   $useDiacritics.addEventListener("input", () => {
     currentSettings.diacritics = $useDiacritics.checked;
 
     saveSettings(currentSettings);
-    renderAndGeneratePassword(currentSettings, currentSeed);
+    renderAndGeneratePassword(currentSettings, currentRandomSource);
   });
 
   $addNumber.addEventListener("input", () => {
     currentSettings.addNumber = $addNumber.checked;
 
     saveSettings(currentSettings);
-    renderAndGeneratePassword(currentSettings, currentSeed);
+    renderAndGeneratePassword(currentSettings, currentRandomSource);
   });
 
   $addSpecialCharacter.addEventListener("input", () => {
     currentSettings.addSpecialCharacter = $addSpecialCharacter.checked;
 
     saveSettings(currentSettings);
-    renderAndGeneratePassword(currentSettings, currentSeed);
+    renderAndGeneratePassword(currentSettings, currentRandomSource);
   });
 
   $randomizeCase.addEventListener("input", () => {
     currentSettings.randomizeCase = $randomizeCase.checked;
 
     saveSettings(currentSettings);
-    renderAndGeneratePassword(currentSettings, currentSeed);
+    renderAndGeneratePassword(currentSettings, currentRandomSource);
   });
 
   $advancedOptionsCheckbox.addEventListener("input", () => {
@@ -102,6 +102,6 @@ const setupEventListeners = () => {
 };
 
 toggleAdvancedOptionsOpen(false);
-renderAndGeneratePassword(currentSettings, currentSeed);
+renderAndGeneratePassword(currentSettings, currentRandomSource);
 updateSettingsInputs();
 setupEventListeners();
