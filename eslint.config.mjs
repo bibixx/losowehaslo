@@ -6,24 +6,15 @@ import globals from "globals";
 
 /** @type {import('eslint').Linter.Config} */
 const eslintConfigOptions = {
-  files: ["eslint.config.mjs"],
+  files: ["eslint.config.mjs", "postcss.config.mjs"],
   rules: {
     "import/no-unresolved": "off",
   },
 };
 
-const postCSSConfig = {
-  files: ["postcss.config.js"],
-  rules: {
-    "@typescript-eslint/no-require-imports": "off",
-  },
-  languageOptions: {
-    globals: globals.commonjs,
-  },
-};
-
 /** @type {import('eslint').Linter.Config[]} */
 export default [
+  { ignores: ["dist"] },
   js.configs.recommended,
   importPlugin.flatConfigs.recommended,
   importPlugin.flatConfigs.typescript,
@@ -38,5 +29,4 @@ export default [
     },
   },
   eslintConfigOptions,
-  postCSSConfig,
 ];
